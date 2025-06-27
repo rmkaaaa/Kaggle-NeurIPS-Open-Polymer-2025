@@ -18,3 +18,8 @@ def unique(ids):
 def finite(values):
     if not np.isfinite(values).all():
         raise ValueError("Nonfinite result")
+from sklearn.model_selection import GroupShuffleSplit
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import Ridge
+from sklearn.pipeline import make_pipeline
+from sklearn.metrics import mean_absolute_error

@@ -23,3 +23,5 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import Ridge
 from sklearn.pipeline import make_pipeline
 from sklearn.metrics import mean_absolute_error
+
+TARGETS = ["Tg", "FFV", "Tc", "Density", "Rg"]

@@ -25,3 +25,11 @@ from sklearn.pipeline import make_pipeline
 from sklearn.metrics import mean_absolute_error
 
 TARGETS = ["Tg", "FFV", "Tc", "Density", "Rg"]
+
+
+def structures(name):
+    x = read(name)
+    unique(x.id)
+    if x.SMILES.isna().any():
+        raise ValueError("Missing structure")
+    return x

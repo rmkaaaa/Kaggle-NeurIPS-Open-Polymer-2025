@@ -33,3 +33,9 @@ def structures(name):
     if x.SMILES.isna().any():
         raise ValueError("Missing structure")
     return x
+
+
+def split(x):
+    splitter = GroupShuffleSplit(n_splits=1, test_size=.2, random_state=SEED)
+    a, b = next(splitter.split(x, groups=x.SMILES))
+    return x.iloc[a], x.iloc[b]

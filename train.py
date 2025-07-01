@@ -39,3 +39,7 @@ def split(x):
     splitter = GroupShuffleSplit(n_splits=1, test_size=.2, random_state=SEED)
     a, b = next(splitter.split(x, groups=x.SMILES))
     return x.iloc[a], x.iloc[b]
+
+
+def observed(x, target):
+    return x.loc[x[target].notna(), ["SMILES", target]]

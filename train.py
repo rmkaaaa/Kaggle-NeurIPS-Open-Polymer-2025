@@ -43,3 +43,8 @@ def split(x):
 
 def observed(x, target):
     return x.loc[x[target].notna(), ["SMILES", target]]
+
+
+def fragments(bounds):
+    return TfidfVectorizer(analyzer="char", lowercase=False, ngram_range=bounds,
+                           min_df=2, sublinear_tf=True)

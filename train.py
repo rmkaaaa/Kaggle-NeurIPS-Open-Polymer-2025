@@ -48,3 +48,7 @@ def observed(x, target):
 def fragments(bounds):
     return TfidfVectorizer(analyzer="char", lowercase=False, ngram_range=bounds,
                            min_df=2, sublinear_tf=True)
+
+
+def model(bounds, alpha):
+    return make_pipeline(fragments(bounds), Ridge(alpha=alpha, solver="lsqr"))

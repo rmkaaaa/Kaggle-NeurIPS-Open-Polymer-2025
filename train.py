@@ -52,3 +52,7 @@ def fragments(bounds):
 
 def model(bounds, alpha):
     return make_pipeline(fragments(bounds), Ridge(alpha=alpha, solver="lsqr"))
+
+
+def baseline(train, valid, target):
+    return np.full(len(valid), train[target].median())

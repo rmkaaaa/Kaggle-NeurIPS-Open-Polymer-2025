@@ -58,3 +58,11 @@ def baseline(train, valid, target):
     return np.full(len(valid), train[target].median())
 
 OPTIONS = {"short": ((1, 3), 1.), "long": ((2, 6), 1.), "light": ((2, 6), .1)}
+
+
+def predict(train, other, target, name):
+    if name == "median":
+        return baseline(train, other, target)
+    reg = model(*OPTIONS[name])
+    reg.fit(train.SMILES, train[target])
+    return reg.predict(other.SMILES)

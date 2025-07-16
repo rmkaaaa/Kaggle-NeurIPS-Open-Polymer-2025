@@ -66,3 +66,9 @@ def predict(train, other, target, name):
     reg = model(*OPTIONS[name])
     reg.fit(train.SMILES, train[target])
     return reg.predict(other.SMILES)
+
+
+def errors(train, valid, target):
+    a, b = observed(train, target), observed(valid, target)
+    return {name: mean_absolute_error(b[target], predict(a, b, target, name))
+            for name in ["median", *OPTIONS]}

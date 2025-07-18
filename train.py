@@ -72,3 +72,7 @@ def errors(train, valid, target):
     a, b = observed(train, target), observed(valid, target)
     return {name: mean_absolute_error(b[target], predict(a, b, target, name))
             for name in ["median", *OPTIONS]}
+
+
+def evaluate(train, valid):
+    return pd.DataFrame({t: errors(train, valid, t) for t in TARGETS})

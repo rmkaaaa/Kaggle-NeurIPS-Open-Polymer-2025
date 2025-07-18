@@ -76,3 +76,7 @@ def errors(train, valid, target):
 
 def evaluate(train, valid):
     return pd.DataFrame({t: errors(train, valid, t) for t in TARGETS})
+
+
+def relative(scores):
+    return scores.div(scores.loc["median"]).mean(axis=1)

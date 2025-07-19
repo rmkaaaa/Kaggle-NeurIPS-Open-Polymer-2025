@@ -80,3 +80,10 @@ def evaluate(train, valid):
 
 def relative(scores):
     return scores.div(scores.loc["median"]).mean(axis=1)
+
+
+def forecast(x, test, scores):
+    result = test[["id"]].copy()
+    for t in TARGETS:
+        result[t] = predict(observed(x, t), test, t, scores[t].idxmin())
+    return result

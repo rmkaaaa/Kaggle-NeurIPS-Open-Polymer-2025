@@ -87,3 +87,11 @@ def forecast(x, test, scores):
     for t in TARGETS:
         result[t] = predict(observed(x, t), test, t, scores[t].idxmin())
     return result
+
+
+def export(result):
+    sample = read("sample_submission")
+    if not result.id.equals(sample.id) or list(result) != list(sample):
+        raise ValueError("Unexpected sample layout")
+    finite(result[TARGETS].values)
+    result.to_csv("submission.csv", index=False)

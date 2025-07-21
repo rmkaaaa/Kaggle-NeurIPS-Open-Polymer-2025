@@ -95,3 +95,7 @@ def export(result):
         raise ValueError("Unexpected sample layout")
     finite(result[TARGETS].values)
     result.to_csv("submission.csv", index=False)
+
+
+def coverage(x):
+    return x[TARGETS].count().rename("observed")

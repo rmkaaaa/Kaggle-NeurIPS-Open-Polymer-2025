@@ -99,3 +99,11 @@ def export(result):
 
 def coverage(x):
     return x[TARGETS].count().rename("observed")
+
+
+def main():
+    x, test = structures("train"), structures("test")
+    coverage(x).to_csv("coverage.csv")
+    scores = evaluate(*split(x))
+    scores.assign(relative_mae=relative(scores)).to_csv("scores.csv")
+    export(forecast(x, test, scores))

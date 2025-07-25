@@ -107,3 +107,7 @@ def main():
     scores = evaluate(*split(x))
     scores.assign(relative_mae=relative(scores)).to_csv("scores.csv")
     export(forecast(x, test, scores))
+
+
+if __name__ == "__main__":
+    main()

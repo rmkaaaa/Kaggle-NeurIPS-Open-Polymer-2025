@@ -46,3 +46,6 @@ class Checks(unittest.TestCase):
 
     def test_four_benchmarks(self):
         self.assertTrue(len(s)==4)
+
+    def test_structure_separation(self):
+        self.assertTrue(not set(t.split(x)[0].SMILES)&set(t.split(x)[1].SMILES))

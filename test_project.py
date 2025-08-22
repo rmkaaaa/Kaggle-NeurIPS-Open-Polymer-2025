@@ -49,3 +49,6 @@ class Checks(unittest.TestCase):
 
     def test_structure_separation(self):
         self.assertTrue(not set(t.split(x)[0].SMILES)&set(t.split(x)[1].SMILES))
+
+    def test_target_order(self):
+        self.assertTrue(list(out)[1:]==t.TARGETS)

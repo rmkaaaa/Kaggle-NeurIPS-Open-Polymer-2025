@@ -52,3 +52,6 @@ class Checks(unittest.TestCase):
 
     def test_target_order(self):
         self.assertTrue(list(out)[1:]==t.TARGETS)
+
+    def test_label_coverage(self):
+        self.assertTrue((t.coverage(x)>0).all())

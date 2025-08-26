@@ -55,3 +55,6 @@ class Checks(unittest.TestCase):
 
     def test_label_coverage(self):
         self.assertTrue((t.coverage(x)>0).all())
+
+    def test_finite_estimates(self):
+        self.assertTrue(np.isfinite(out.values).all())

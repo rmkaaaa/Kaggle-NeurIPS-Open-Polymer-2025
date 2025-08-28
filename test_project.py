@@ -58,3 +58,6 @@ class Checks(unittest.TestCase):
 
     def test_finite_estimates(self):
         self.assertTrue(np.isfinite(out.values).all())
+
+    def test_median_reference(self):
+        self.assertTrue(s.loc["median","relative_mae"]==1)

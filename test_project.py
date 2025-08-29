@@ -61,3 +61,6 @@ class Checks(unittest.TestCase):
 
     def test_median_reference(self):
         self.assertTrue(s.loc["median","relative_mae"]==1)
+
+    def test_error_bounds(self):
+        self.assertTrue(s.ge(0).all().all())

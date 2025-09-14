@@ -12,4 +12,6 @@ The longer fragments with alpha 0.1 averaged 0.4389 times the median baseline MA
 
 [Results table](scores.csv)
 
+Для каждого свойства выбран свой вариант регрессии. Оценка зависит от разбиения.
+
 Git author and committer dates were reconstructed retrospectively to reflect a 2025 study schedule.
